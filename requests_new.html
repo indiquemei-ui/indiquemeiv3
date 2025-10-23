@@ -1,0 +1,26 @@
+<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Indique MEI</title><link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap' rel='stylesheet'><link rel='stylesheet' href='assets/styles.css'></head><body>
+<header class="header">
+  <div class="container nav">
+    <a class="logo" href="index.html">
+      <img src="assets/logo.png" alt="Indique MEI logo" onerror="this.src='assets/logo_placeholder.svg'"/>
+      <strong>Indique <span style='color:#16a34a'>MEI</span></strong>
+    </a>
+    <nav class="menu">
+      <a href="institucional.html">Institucional</a>
+      <a href="taxas.html" target="_blank">Entenda as taxas</a>
+      <a class="btn btn-outline" href="register.html">Cadastre-se</a>
+    </nav>
+  </div>
+</header>
+<main class='container section'><span class='badge'>Novo pedido</span><h1>Descreva o serviço</h1>
+<form id='formReq' class='card'><label>Título*<input type='text' id='title' required/></label><label>Descrição*<textarea id='desc' rows='4' required></textarea></label>
+<div class='row'><label>Cidade*<input type='text' id='cidade' required></label><label>Bairro*<input type='text' id='bairro' required></label></div>
+<label>Orçamento (R$)*<input type='number' id='budget' required min='50' step='10'></label>
+<div class='cta'><button class='btn btn-primary' type='submit'>Publicar</button><a class='btn btn-outline' href='index.html'>Cancelar</a></div></form></main>
+<script src='assets/app.js'></script><script>
+document.getElementById('formReq').addEventListener('submit',(e)=>{e.preventDefault();const u=getCurrentUser();if(!u){alert('Faça login/cadastro primeiro.');window.location.href='register.html?next=requests_new.html';return;}
+const title=document.getElementById('title').value.trim();const desc=document.getElementById('desc').value.trim();const cidade=document.getElementById('cidade').value.trim();const bairro=document.getElementById('bairro').value.trim();const budget=parseFloat(document.getElementById('budget').value)*100;
+if(!title||!desc||!cidade||!bairro||!budget){alert('Preencha tudo.');return;}
+const db=loadDB();const req={id:uid(),contractorId:u.id,title,description:desc,city:cidade,bairro:bairro,budget_cents:budget,status:'OPEN',created_at:Date.now()};db.requests.push(req);saveDB(db);
+alert('Pedido publicado!');window.location.href='search.html?city='+encodeURIComponent(cidade)+'&bairro='+encodeURIComponent(bairro);});
+</script><footer class='footer'><div class='container'><small>© 2025 Indique MEI</small></div></footer><script src='assets/app.js'></script></body></html>

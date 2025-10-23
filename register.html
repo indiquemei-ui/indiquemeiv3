@@ -1,0 +1,50 @@
+<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Indique MEI</title><link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap' rel='stylesheet'><link rel='stylesheet' href='assets/styles.css'></head><body>
+<header class="header">
+  <div class="container nav">
+    <a class="logo" href="index.html">
+      <img src="assets/logo.png" alt="Indique MEI logo" onerror="this.src='assets/logo_placeholder.svg'"/>
+      <strong>Indique <span style='color:#16a34a'>MEI</span></strong>
+    </a>
+    <nav class="menu">
+      <a href="institucional.html">Institucional</a>
+      <a href="taxas.html" target="_blank">Entenda as taxas</a>
+      <a class="btn btn-outline" href="register.html">Cadastre-se</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container section">
+  <span class="badge">Cadastro básico</span>
+  <h1>Crie sua conta</h1>
+  <form id="formCadastro" class="card" novalidate>
+    <label>Nome completo*<input type="text" name="nome" required minlength="3"/></label>
+    <div class="row"><label>Telefone*<input type="tel" name="telefone" required/></label><label>WhatsApp*<input type="tel" name="whatsapp" required/></label></div>
+    <label>E-mail*<input type="email" name="email" required/></label>
+    <div class="row"><label>Cidade*<input type="text" name="cidade" required/></label><label>Bairro*<input type="text" name="bairro" required/></label></div>
+    <label style="display:flex;gap:10px;align-items:center;margin-top:12px"><input type="checkbox" id="aceite" required> <span class="note">Li e concordo com os <a href="termos.html" target="_blank">Termos</a> e a <a href="privacidade.html" target="_blank">Privacidade</a>.</span></label>
+    <div class="cta"><button class="btn btn-primary" type="submit">Criar conta</button><a class="btn btn-outline" href="index.html">Voltar</a></div>
+  </form>
+
+  <div id="posCadastro" class="card" style="display:none">
+    <h2 id="pos">Como você quer participar?</h2>
+    <div class="cta">
+      <a class="btn btn-outline" href="#" id="btnIndicar">Quero indicar profissionais</a>
+      <a class="btn btn-primary" href="requests_new.html" id="btnPublicar">Quero publicar um serviço</a>
+    </div>
+    <hr style="margin:16px 0;border:0;border-top:1px solid var(--border)">
+    <p class="note">Dica: você pode indicar e também oferecer seus serviços. Para isso, conclua o cadastro profissional depois.</p>
+    <a class="btn btn-outline" href="onboarding_professional.html">Sou profissional</a>
+  </div>
+</main>
+<footer class='footer'><div class='container'><small>© 2025 Indique MEI</small></div></footer><script src='assets/app.js'></script>
+<script src="assets/app.js"></script>
+<script>
+const form=document.getElementById('formCadastro');const pos=document.getElementById('posCadastro');
+form.addEventListener('submit',(e)=>{e.preventDefault();if(!form.checkValidity()){form.reportValidity();return;}
+const db=loadDB();const u={id:uid(),name:form.nome.value.trim(),phone:form.telefone.value.trim(),whatsapp:form.whatsapp.value.trim(),email:form.email.value.trim(),city:form.cidade.value.trim(),bairro:form.bairro.value.trim(),roles:['CONTRACTOR']};
+db.users.push(u);saveDB(db);setCurrentUser(u);form.style.display='none';pos.style.display='block';});
+document.getElementById('btnIndicar').addEventListener('click',(e)=>{e.preventDefault();const db=loadDB();const u=getCurrentUser();if(!u){alert('Faça login.');return;}
+u.roles=Array.from(new Set([...(u.roles||[]),'INDICATOR']));if(!db.indicators.find(x=>x.userId===u.id)) db.indicators.push({id:uid(),userId:u.id,earnings_cents:0,withdrawable_cents:0});
+saveDB(db);setCurrentUser(u);window.location.href='dashboard_indicator.html';});
+</script>
+</body></html>

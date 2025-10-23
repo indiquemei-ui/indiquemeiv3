@@ -1,0 +1,35 @@
+<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Indique MEI</title><link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap' rel='stylesheet'><link rel='stylesheet' href='assets/styles.css'></head><body>
+<header class="header">
+  <div class="container nav">
+    <a class="logo" href="index.html">
+      <img src="assets/logo.png" alt="Indique MEI logo" onerror="this.src='assets/logo_placeholder.svg'"/>
+      <strong>Indique <span style='color:#16a34a'>MEI</span></strong>
+    </a>
+    <nav class="menu">
+      <a href="institucional.html">Institucional</a>
+      <a href="taxas.html" target="_blank">Entenda as taxas</a>
+      <a class="btn btn-outline" href="register.html">Cadastre-se</a>
+    </nav>
+  </div>
+</header>
+<main class='container section'><span class='badge'>Cadastro Profissional</span><h1>Complete seu perfil</h1>
+<div class='grid grid-2'><form id='formProf' class='card' novalidate>
+<label>Nome profissional*<input type='text' id='nome' required></label><label>Bio*<textarea id='bio' rows='4' required placeholder='Ex.: Fotógrafo de eventos, 8 anos de experiência...'></textarea></label>
+<div class='row'><label>Cidade*<input type='text' id='cidade' required></label><label>Bairro*<input type='text' id='bairro' required></label></div>
+<label>Atividade (digite e clique em +)</label><div style='display:flex;gap:8px'><input type='text' id='atividade' placeholder='ex.: motorista, buffet, fotografia'><button class='btn btn-outline' type='button' id='addAtividade'>+ Adicionar</button></div>
+<div id='chips' class='list'></div><div class='cta' style='margin-top:12px'><button class='btn btn-primary' type='submit'>Salvar perfil</button><a class='btn btn-outline' href='index.html'>Cancelar</a></div>
+<p class='note'>Somente quem contratou e pagou dentro da plataforma pode comentar. Exibimos os 10 mais recentes.</p></form>
+<div class='card'><h2>Portfólio (até 5 mídias)</h2><input type='file' id='portfolio' accept='image/*,video/*' multiple><div id='preview' class='grid grid-3' style='margin-top:8px'></div>
+<hr style='margin:16px 0;border:0;border-top:1px solid var(--border)'><h2>Veículo (opcional)</h2>
+<div class='row'><label>Tipo<input type='text' id='tipoVeiculo' placeholder='carro, moto, van'></label><label>Placa<input type='text' id='placaVeiculo' placeholder='ABC-1D23'></label></div>
+<label>Fotos do veículo<input type='file' id='fotosVeiculo' accept='image/*' multiple></label><div id='previewVeiculo' class='grid grid-3' style='margin-top:8px'></div>
+<div class='cta' style='margin-top:12px'><button class='btn btn-outline' type='button' id='ativarRecebimento'>Ativar recebimento</button><a class='btn btn-outline' href='dashboard_professional.html'>Ir para meu painel</a></div></div></div></main>
+<script src='assets/app.js'></script><script>
+const chips=document.getElementById('chips');document.getElementById('addAtividade').addEventListener('click',()=>{const v=document.getElementById('atividade').value.trim();if(!v)return;const li=document.createElement('div');li.textContent='• '+v;chips.appendChild(li);document.getElementById('atividade').value='';});
+const portfolio=document.getElementById('portfolio');const preview=document.getElementById('preview');portfolio.addEventListener('change',()=>{preview.innerHTML='';const files=Array.from(portfolio.files).slice(0,5);files.forEach(f=>{const url=URL.createObjectURL(f);const el=document.createElement(f.type.startsWith('video')?'video':'img');el.src=url;el.style.width='100%';el.style.border='1px solid #e2e8f0';el.style.borderRadius='10px';if(el.tagName==='VIDEO'){el.controls=true;}preview.appendChild(el);});});
+const fv=document.getElementById('fotosVeiculo');const prevV=document.getElementById('previewVeiculo');fv.addEventListener('change',()=>{prevV.innerHTML='';Array.from(fv.files).forEach(f=>{const url=URL.createObjectURL(f);const img=document.createElement('img');img.src=url;img.style.width='100%';img.style.border='1px solid #e2e8f0';img.style.borderRadius='10px';prevV.appendChild(img);});});
+document.getElementById('ativarRecebimento').addEventListener('click',()=>{alert('No MVP real, você seria redirecionado para ativar conta de recebimento (Stripe/Mercado Pago).');});
+document.getElementById('formProf').addEventListener('submit',(e)=>{e.preventDefault();const nome=document.getElementById('nome').value.trim();const bio=document.getElementById('bio').value.trim();const cidade=document.getElementById('cidade').value.trim();const bairro=document.getElementById('bairro').value.trim();
+if(!nome||!bio||!cidade||!bairro){alert('Preencha os campos obrigatórios.');return;}const db=loadDB();const user=getCurrentUser()||{id:uid(),name:nome,email:(nome.replace(/\s+/g,'').toLowerCase()+'@demo.com')};if(!db.users.find(x=>x.id===user.id))db.users.push(user);
+const prof={id:uid(),userId:user.id,bio,categories:[],rating:0,rating_count:0,level:'BRONZE',city:cidade,bairro:bairro};db.professionals.push(prof);user.roles=Array.from(new Set([...(user.roles||[]),'PROFESSIONAL']));saveDB(db);setCurrentUser(user);alert('Perfil profissional criado!');window.location.href='dashboard_professional.html';});
+</script><footer class='footer'><div class='container'><small>© 2025 Indique MEI</small></div></footer><script src='assets/app.js'></script></body></html>
