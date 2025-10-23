@@ -1,31 +1,76 @@
-<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Indique MEI</title><link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap' rel='stylesheet'><link rel='stylesheet' href='assets/styles.css'></head><body>
-<header class="header">
-  <div class="container nav">
-    <a class="logo" href="index.html">
-      <img src="assets/logo.png" alt="Indique MEI logo" onerror="this.src='assets/logo_placeholder.svg'"/>
-      <strong>Indique <span style='color:#16a34a'>MEI</span></strong>
-    </a>
-    <nav class="menu">
-      <a href="institucional.html">Institucional</a>
-      <a href="taxas.html" target="_blank">Entenda as taxas</a>
-      <a class="btn btn-outline" href="register.html">Cadastre-se</a>
-    </nav>
-  </div>
-</header>
+<!doctype html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indique MEI — Conectando Confiança</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1220;--panel:#0f172a;--muted:#94a3b8;--brand:#22c55e;--brand2:#1d4ed8;--card:#0b1220;--white:#fff;--border:#1f2937}
+*{box-sizing:border-box}html,body{margin:0;padding:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;color:var(--white);background:radial-gradient(1200px 800px at 10% -10%,#112244 0%,#0b1220 35%,#0b1220 100%)}
+a{color:inherit;text-decoration:none}
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+.header{position:sticky;top:0;background:#0b1220d9;backdrop-filter:blur(8px);border-bottom:1px solid #162036;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{display:flex;gap:10px;align-items:center}
+.logo-mark{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--brand2),var(--brand));font-weight:900}
+.logo strong{font-size:18px}
+.menu a{margin:0 10px;color:#cbd5e1;font-weight:600}
+.btn{display:inline-block;padding:12px 18px;border-radius:12px;font-weight:700;border:1px solid transparent;transition:.2s;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(90deg,var(--brand2),var(--brand));color:#fff}
+.btn-outline{border-color:#2a3a5a;color:#cbd5e1;background:transparent}
+.hero{padding:64px 0 48px;background:transparent}
+.hero h1{font-size:42px;line-height:1.12;margin:0 0 8px}
+.hero p{color:var(--muted);max-width:760px;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.grid{display:grid;gap:16px}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:linear-gradient(180deg,#0e1a30,#0c1426);border:1px solid #162036;border-radius:16px;padding:18px}
+.card h3{margin:0 0 6px}
+.section{padding:56px 0;border-top:1px solid #10192b}
+.section h2{font-size:28px;margin:0 0 8px}
+.kpis{display:flex;gap:12px;flex-wrap:wrap}
+.kpi{background:#0f1b33;border:1px solid #162036;border-radius:10px;padding:10px 12px;color:#cbd5e1}
+.list{padding-left:18px;margin:8px 0;color:#cbd5e1}
+.footer{border-top:1px solid #10192b;padding:28px 0;color:#94a3b8}
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#0f1b33;color:#9cc1ff;font-weight:700;font-size:.9rem}
+.form{background:#0e1930;border:1px solid #162036;border-radius:16px;padding:18px}
+.form label{display:block;margin:10px 0 6px;color:#cbd5e1}
+.form input,.form select,.form textarea{width:100%;padding:12px;border-radius:10px;background:#0b1326;border:1px solid #1e2a44;color:#e2e8f0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{color:#9aa9c7}
+@media(max-width:900px){.grid-3{grid-template-columns:1fr}.hero h1{font-size:36px}.menu{display:none}}
+</style></head><body>
+<header class="header"><div class="container nav">
+  <a class="logo" href="index.html"><span class="logo-mark">IM</span><strong>Indique MEI</strong></a>
+  <nav class="menu">
+    <a href="institucional.html">Institucional</a>
+    <a href="taxas.html">Taxas</a>
+    <a class="btn btn-outline" href="cadastro.html">Cadastre-se</a>
+  </nav>
+</div></header>
 
-<main id="topo">
-<section class="hero"><div class="container"><span class="tag">Plataforma de Indicações</span>
-<h1>Conectando <span style="color:#16a34a">confiança</span>. Transformando indicações em oportunidades.</h1>
-<p>Encontre profissionais indicados por amigos e pela comunidade. Pagamento seguro (Pix, débito ou crédito), taxa justa (10%) e reputação transparente.</p>
-<div class="cta"><a class="btn btn-primary" href="register.html">Cadastre-se agora</a><a class="btn btn-outline" href="taxas.html" target="_blank">Entenda as taxas</a></div></div></section>
+<section class="hero"><div class="container">
+  <span class="badge">Plataforma de Indicações</span>
+  <h1>Conectando <span style="color:#22c55e">confiança</span>. Transformando indicações em oportunidades.</h1>
+  <p>Encontre profissionais indicados por amigos e pela comunidade. Pagamento seguro (Pix, débito, crédito), taxa justa (10%) e reputação transparente.</p>
+  <div class="cta"><a class="btn btn-primary" href="cadastro.html">Começar agora</a><a class="btn btn-outline" href="taxas.html">Entenda as taxas</a></div>
+</div></section>
+
 <section class="section"><div class="container grid grid-3">
-<div class="card"><strong>Indicação real</strong><p>Rede de amigos e comunidade.</p></div>
-<div class="card"><strong>Split automático</strong><p>90% profissional • 2% indicador • 8% plataforma.</p></div>
-<div class="card"><strong>Reputação visível</strong><p>Portfólio, avaliações e níveis.</p></div></div></section>
-<section class="section"><div class="container"><h2>Como funciona</h2><div class="grid grid-3">
-<div class="card"><strong>1) Peça</strong><p>Descreva o serviço e sua região (Cidade e Bairro).</p></div>
-<div class="card"><strong>2) Indicações</strong><p>Amigos e melhores avaliados perto de você.</p></div>
-<div class="card"><strong>3) Pague</strong><p>Seguro com opção de “Gratidão”.</p></div></div>
-<div class="cta" style="margin-top:16px"><a class="btn btn-primary" href="requests_new.html">Peça um serviço</a>
-<a class="btn btn-outline" href="onboarding_professional.html">Sou profissional</a><a class="btn btn-outline" href="register.html#pos">Quero indicar</a></div></div></section></main>
-<footer class='footer'><div class='container'><small>© 2025 Indique MEI</small></div></footer><script src='assets/app.js'></script></body></html>
+  <div class="card"><h3>Indicação real</h3><p class="note">Rede de amigos e comunidade.</p></div>
+  <div class="card"><h3>Split automático</h3><p class="note">90% profissional • 2% indicador • 8% plataforma.</p></div>
+  <div class="card"><h3>Reputação visível</h3><p class="note">Portfólio, avaliações e níveis.</p></div>
+</div></section>
+
+<section class="section"><div class="container">
+  <h2>Como funciona</h2>
+  <div class="grid grid-3">
+    <div class="card"><h3>1) Peça</h3><p class="note">Descreva o serviço e sua região (Cidade e Bairro).</p></div>
+    <div class="card"><h3>2) Indicações</h3><p class="note">Amigos e melhores avaliados perto de você.</p></div>
+    <div class="card"><h3>3) Pague</h3><p class="note">Seguro com opção de “Gratidão”.</p></div>
+  </div>
+  <div class="cta" style="margin-top:12px"><a class="btn btn-primary" href="cadastro.html">Quero publicar um serviço</a><a class="btn btn-outline" href="cadastro.html#indicador">Quero indicar</a></div>
+</div></section>
+
+<footer class="footer"><div class="container"><small>© 2025 Indique MEI — Conectando Confiança.</small></div></footer>
+</body></html>
